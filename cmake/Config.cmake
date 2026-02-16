@@ -69,6 +69,11 @@ elseif(${CMAKE_SYSTEM_NAME} STREQUAL "Android")
 
     # use the OpenGL ES implementation on Android
     set(OPENGL_ES 1)
+elseif(SWITCH)
+    set(SFML_OS_SWITCH  1)
+
+    # use the OpenGL ES implementation on the Nintendo Switch
+    set(OPENGL_ES 1)
 
 # Modern CMake (3.14+) uses CMAKE_SYSTEM_NAME=iOS for iOS cross-compilation
 elseif(${CMAKE_SYSTEM_NAME} STREQUAL "iOS")

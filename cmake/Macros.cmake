@@ -424,8 +424,14 @@ function(sfml_export_targets)
     endif()
     set(targets_config_filename "SFML${config_name}Targets.cmake")
 
-    export(EXPORT SFMLConfigExport
-           FILE "${CMAKE_CURRENT_BINARY_DIR}/${targets_config_filename}")
+    # Skipped when SFML is built as part of a larger CMake tree: a build-tree
+    # export requires every target named in an exported target's build interface
+    # to be in an export set as well, which cannot hold for a dependency owned by
+    # another project in that tree. The install export below is unaffected.
+    if(NOT SFML_SKIP_BUILD_TREE_EXPORT)
+        export(EXPORT SFMLConfigExport
+               FILE "${CMAKE_CURRENT_BINARY_DIR}/${targets_config_filename}")
+    endif()
 
     if (SFML_BUILD_FRAMEWORKS)
         set(config_package_location "SFML.framework/Resources/CMake")

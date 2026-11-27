@@ -37,6 +37,35 @@ endif()
 # project name
 project(SFML)
 
+# ##############################################################################
+# NativeStackBase helpers and tools
+# ##############################################################################
+include(FetchContent)
+FetchContent_Declare(
+    NativeStackBase
+    GIT_REPOSITORY https://github.com/PokemonWorkshop/NativeStackBase.git
+    GIT_SHALLOW ON
+    GIT_TAG wip/poc
+)
+FetchContent_MakeAvailable(NativeStackBase)
+
+# TODO: find a way to make this automatic
+list(APPEND CMAKE_MODULE_PATH
+     ${nativestackbase_SOURCE_DIR}/cmake
+     ${nativestackbase_SOURCE_DIR}/cmake/helpers)
+if(SWITCH)
+  message(STATUS "Switch platform detected, adding Switch modules to CMAKE_MODULE_PATH")
+  list(APPEND CMAKE_MODULE_PATH ${nativestackbase_SOURCE_DIR}/cmake/modules/switch)
+else()
+  message(STATUS "Non-Switch platform detected.")
+endif()
+
+message(STATUS "CMAKE_MODULE_PATH: ${CMAKE_MODULE_PATH}")
+
+# ##############################################################################
+# OG SFML shenanigans
+# ##############################################################################
+
 # include the configuration file
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/Config.cmake)
 
@@ -151,17 +180,7 @@ endif()
 
 # Switch options
 if(SFML_OS_SWITCH)
-    # We have to add the cmake directory to have access to
-    # the Switch tools and also find_package for libnx.
-    list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Switch)
-
     find_package(Libnx REQUIRED)
-    find_package(LibOpenAL REQUIRED)
-    find_package(LibOpenGL REQUIRED)
-    find_package(LibVorbis REQUIRED)
-    find_package(LibPng REQUIRED)
-    find_package(LibHarfbuzz REQUIRED)
-    find_package(LibBz2 REQUIRED)
     find_package(SDL2 REQUIRED)
 
     set (SFML_OPENGL_ES true)
@@ -171,7 +190,7 @@ if(SFML_OS_SWITCH)
         message(FATAL_ERROR "The WITH_PORTLIBS option must be enabled to build for Switch")
     endif()
     include_directories(${DEVKITPRO}/portlibs/switch/include)
-    
+
     # this is a workaround to compile sfml-activity without the stl library as a dependency
     # we save the original compilation command line to restore it later in Macro.cmake
     set(CMAKE_CXX_CREATE_SHARED_LIBRARY_WITH_STL ${CMAKE_CXX_CREATE_SHARED_LIBRARY})

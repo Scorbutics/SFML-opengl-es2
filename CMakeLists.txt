@@ -54,13 +54,8 @@ list(APPEND CMAKE_MODULE_PATH
      ${nativestackbase_SOURCE_DIR}/cmake
      ${nativestackbase_SOURCE_DIR}/cmake/helpers)
 if(SWITCH)
-  message(STATUS "Switch platform detected, adding Switch modules to CMAKE_MODULE_PATH")
   list(APPEND CMAKE_MODULE_PATH ${nativestackbase_SOURCE_DIR}/cmake/modules/switch)
-else()
-  message(STATUS "Non-Switch platform detected.")
 endif()
-
-message(STATUS "CMAKE_MODULE_PATH: ${CMAKE_MODULE_PATH}")
 
 # ##############################################################################
 # OG SFML shenanigans

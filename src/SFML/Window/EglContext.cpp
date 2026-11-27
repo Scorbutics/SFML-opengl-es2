@@ -135,6 +135,7 @@ namespace
         }
 
 
+#if !defined(SFML_SYSTEM_SWITCH)
         ////////////////////////////////////////////////////////////
         // GLAD loads the core EGL entry points (eglInitialize,
         // eglChooseConfig, eglMakeCurrent...) only when the EGL version it
@@ -180,6 +181,7 @@ namespace
             if (eglInitialize == NULL)
                 sf::err() << "EGL: eglInitialize still NULL after direct loading" << std::endl;
         }
+#endif
 
 
         ////////////////////////////////////////////////////////////

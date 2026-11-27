@@ -96,7 +96,11 @@
     // OES_texture_npot: ES 2.0 core NPOT textures can't repeat nor have mipmaps,
     // the extension lifts both (desktop's ARB_texture_non_power_of_two). Without
     // it, textures are padded to a power of two (shaders then see factor_npot < 1)
+#if defined(SFML_SYSTEM_SWITCH)
+    #define GLEXT_texture_non_power_of_two            GL_OES_texture_npot
+#else
     #define GLEXT_texture_non_power_of_two            SF_GLAD_GL_OES_texture_npot
+#endif
 
     // Core since 2.0 - OES_framebuffer_object
     #define GLEXT_framebuffer_object                  true

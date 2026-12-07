@@ -76,11 +76,13 @@ endif()
 # find external libraries
 find_package(OpenAL REQUIRED)
 sfml_find_package(VORBIS INCLUDE "VORBIS_INCLUDE_DIRS" LINK "VORBIS_LIBRARIES")
-sfml_find_package(FLAC INCLUDE "FLAC_INCLUDE_DIR" LINK "FLAC_LIBRARY")
+find_package(FLAC REQUIRED)
+sfml_add_external(SFMLFlac INCLUDE "${FLAC_INCLUDE_DIR}" LINK "${FLAC_LIBRARY}")
+
 
 # avoids warnings in vorbisfile.h
 target_compile_definitions(VORBIS INTERFACE "OV_EXCLUDE_STATIC_CALLBACKS")
-target_compile_definitions(FLAC INTERFACE "FLAC__NO_DLL")
+target_compile_definitions(SFMLFlac INTERFACE "FLAC__NO_DLL")
 
 # define the sfml-audio target
 sfml_add_library(sfml-audio
@@ -104,4 +106,4 @@ endif()
 
 target_link_libraries(sfml-audio
                       PUBLIC sfml-system
-                      PRIVATE VORBIS FLAC)
+                      PRIVATE VORBIS SFMLFlac)
